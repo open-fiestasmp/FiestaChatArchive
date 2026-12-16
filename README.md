@@ -1,17 +1,26 @@
 # FiestaChatArchive
 
-Paper plugin that writes chat and selected command events to a newline-delimited JSON archive. It runs on Paper 1.21 or newer with Java 21. EssentialsX is optional.
+A Paper plugin for public chat records and a notice shown when players join.
+It requires Java 21 and Paper 1.21 or newer. AuthMe and EssentialsChat are optional.
 
-It records player chat once, selected player and console chat commands, and server or plugin broadcasts. When EssentialsX is installed, it also records successful private messages, mail, and helpop. Local/global chat events are not written a second time because Paper's chat event already records the message.
+Public messages are written with the sender and UTC timestamp to
+`plugins/FiestaChatArchive/public-chat.jsonl`. The file is readable by the server
+account only. When EssentialsChat is installed, the plugin records its global
+chat event. Otherwise it uses Paper's chat event. Private messages, mail,
+helpop and chat commands are excluded.
 
-Each JSONL record is appended and forced to disk. By default, the archive is `plugins/FiestaChatArchive/chat-events.jsonl`. Set `archive-file` in `config.yml` to an absolute or plugin-relative path. This lets an upgrade continue an existing archive without copying or deleting its history.
+The notice explains that staff may review public chat and that memorable
+public messages may appear in the server list with their sender's name.
+With AuthMe installed, the notice is sent after authentication. The plugin
+does not provide end-to-end encryption. Server operators should disable raw
+command logging and private-message spying on the server and proxy. Other
+plugins and external services can still log messages independently.
 
-The archive can contain private messages, mail, staff messages, and account-related content. Keep it on a private server filesystem and out of public repositories. This repository contains source and tests only; it does not contain live configuration or archive files.
+## Build and test
 
-## Build and checks
+Set `PLUGIN_API_CLASSPATH` to the Paper API libraries, Gson, AuthMe and
+EssentialsX/EssentialsChat API JARs, then run `./build.sh`. The JAR is written to
+`build/plugin.jar`.
 
-Set `PLUGIN_API_CLASSPATH` to Paper's API libraries, Gson, and EssentialsX 2.22.0 API classes, then run `./build.sh`. Run `./test.sh` for the command-filter and durable-append checks.
-
-Install the JAR on each Paper server whose chat should be archived. The plugin loads without EssentialsX, which allows it to capture chat on a queue Paper server. Proxy-generated messages are outside Paper's event stream and need an integration in the proxy plugin that sends them.
-
-Fiesta supports offline accounts through a separate authentication setup. This plugin archives messages; it does not authenticate accounts.
+Run `./test.sh` with the same classpath to check command filtering, archive
+contents and file permissions.

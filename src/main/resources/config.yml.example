@@ -1,2 +1,1 @@
-# Relative paths are stored in this plugin's data folder.
-archive-file: chat-events.jsonl
+# Public chat is stored in public-chat.jsonl in the plugin data folder.
