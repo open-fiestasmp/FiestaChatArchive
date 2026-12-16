@@ -1,6 +1,6 @@
 name: FiestaChatArchive
-version: 1.2.0
+version: 2.0.0
 main: com.fiesta.chatarchive.ChatArchivePlugin
 api-version: '1.21'
-softdepend: [Essentials]
-description: Durably archive Paper chat, selected commands, broadcasts, and optional Essentials messages.
+softdepend: [AuthMe, Essentials, EssentialsChat]
+description: Public chat archive and player privacy notices.
